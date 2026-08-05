@@ -8,6 +8,29 @@
 
 > **Real-time GPS Spoofing Detection & Drone Security Monitoring Platform**
 
+> ## 🎥 Live Demo
+
+[![Watch the Demo](https://img.youtube.com/vi/jDQBIIoBVy4/0.jpg)](https://youtu.be/jDQBIIoBVy4)
+
+*Click the image above to watch the full demo walkthrough*
+
+---
+
+### 📹 Demo Walkthrough
+
+| Timestamp | Feature |
+|-----------|---------|
+| 0:00 | System Overview & Login |
+| 0:30 | Dashboard & Simulation Controls |
+| 1:00 | Starting Drone Monitoring |
+| 1:30 | Live Map with Drone Tracking |
+| 2:00 | Threat Detection & Alerts |
+| 3:00 | Drone Details View |
+| 4:00 | Analytics & Charts |
+| 5:00 | System Health Monitor |
+
+📹 **Full Video**: [Watch on YouTube](https://youtu.be/jDQBIIoBVy4)
+
 ---
 
 ## 📋 Overview
