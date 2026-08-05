@@ -273,8 +273,11 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ---
 
 📞 Contact
+
 Project Lead: Warshia Rubab
+
 GitHub: @warshia-rubab
+
 Email: warshiarubab9427@gmail.com
 
 ---
