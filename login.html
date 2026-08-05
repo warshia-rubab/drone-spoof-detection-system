@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRONE DEFENSE SYSTEM - LOGIN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #0f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Matrix Background */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(0,255,0,0.1) 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #0f0;
+            border-radius: 10px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), inset 0 0 20px rgba(0, 255, 0, 0.1); }
+            to { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8), inset 0 0 30px rgba(0, 255, 0, 0.2); }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-section i {
+            font-size: 60px;
+            color: #0f0;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #0f0;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #0f0;
+            margin-bottom: 5px;
+        }
+
+        .logo-section .subtitle {
+            font-size: 12px;
+            color: #0af;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #0f0;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #0f0;
+            border-radius: 5px;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #0af;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #0f0;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #0af;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #0f0, #0d0);
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            background: linear-gradient(45deg, #0d0, #0b0);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #f00;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 20px;
+            color: #f00;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .lockout-message {
+            background: rgba(255, 165, 0, 0.2);
+            border: 1px solid #ffa500;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #ffa500;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .lockout-message.show {
+            display: block;
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #f00;
+        }
+
+        .attempts-counter {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0f0, transparent);
+            animation: scan 3s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #0af;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0f0;
+            margin-right: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrix-bg"></canvas>
+    
+    <!-- Scanline Effect -->
+    <div class="scanline"></div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-section">
+                <i class="fas fa-shield-alt"></i>
+                <h1>DRONE DEFENSE</h1>
+                <p class="subtitle">SECURE ACCESS PORTAL</p>
+            </div>
+
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span>SYSTEM READY</span>
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+            <div id="lockout-message" class="lockout-message"></div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> ENTER ACCESS CODE
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="••••••••" 
+                            autocomplete="off"
+                            required
+                        >
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> ACCESS SYSTEM
+                </button>
+
+                <div class="attempts-counter" id="attempts-counter">
+                    Attempts remaining: <span id="attempts-left">3</span>/3
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Matrix background animation
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrix.charAt(Math.floor(Math.random() * matrix.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // Login logic
+        const CORRECT_PASSWORD = 'drone@123';
+        let failedAttempts = 0;
+        let isLockedOut = false;
+        let lockoutTimer = null;
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 3000);
+        }
+
+        function startLockout() {
+            isLockedOut = true;
+            let timeLeft = 30;
+            
+            const lockoutDiv = document.getElementById('lockout-message');
+            const loginBtn = document.getElementById('login-btn');
+            const passwordInput = document.getElementById('password');
+            
+            loginBtn.disabled = true;
+            passwordInput.disabled = true;
+            
+            lockoutDiv.innerHTML = `
+                <i class="fas fa-exclamation-triangle"></i> 
+                SYSTEM LOCKED<br>
+                Too many failed attempts<br>
+                <div class="timer" id="timer">${timeLeft}s</div>
+            `;
+            lockoutDiv.classList.add('show');
+            
+            lockoutTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft + 's';
+                
+                if (timeLeft <= 0) {
+                    clearInterval(lockoutTimer);
+                    endLockout();
+                }
+            }, 1000);
+        }
+
+        function endLockout() {
+            isLockedOut = false;
+            failedAttempts = 0;
+            
+            const lockoutDiv = document.getElementById('lockout-message');
+            const loginBtn = document.getElementById('login-btn');
+            const passwordInput = document.getElementById('password');
+            
+            lockoutDiv.classList.remove('show');
+            loginBtn.disabled = false;
+            passwordInput.disabled = false;
+            passwordInput.value = '';
+            
+            updateAttemptsCounter();
+        }
+
+        function updateAttemptsCounter() {
+            const attemptsLeft = 3 - failedAttempts;
+            document.getElementById('attempts-left').textContent = attemptsLeft;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            if (isLockedOut) {
+                return;
+            }
+            
+            const password = document.getElementById('password').value;
+            
+            if (password === CORRECT_PASSWORD) {
+                // Success!
+                document.querySelector('.login-box').style.borderColor = '#0f0';
+                document.querySelector('.login-box').style.boxShadow = '0 0 50px rgba(0, 255, 0, 1)';
+                
+                setTimeout(() => {
+                    window.location.href = 'main.html';
+                }, 500);
+            } else {
+                // Failed attempt
+                failedAttempts++;
+                updateAttemptsCounter();
+                
+                if (failedAttempts >= 3) {
+                    startLockout();
+                } else {
+                    showError(`ACCESS DENIED - ${3 - failedAttempts} attempts remaining`);
+                    document.getElementById('password').value = '';
+                }
+            }
+        }
+
+        // Prevent right-click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
